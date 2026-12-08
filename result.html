@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Tahmin Sonucu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .result {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+        a {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📊 Müşteri Kaybı Tahmin Sonucu</h2>
+
+        {% if prediction == 1 %}
+            <p class="result" style="color: #dc3545;">
+                Müşteri kaybı tahmin edildi.
+            </p>
+        {% else %}
+            <p class="result" style="color: #28a745;">
+                Müşterinin kalacağı tahmin edildi.
+            </p>
+        {% endif %}
+
+        <p>Modelin müşteri kaybı tahmini olasılığı:
+            <strong>%{{ probability }}</strong>
+        </p>
+
+        <a href="/">Ana sayfaya dön</a>
+    </div>
+</body>
+</html>
+```
